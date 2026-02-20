@@ -1,238 +1,285 @@
 import streamlit as st
 
 st.set_page_config(
-    page_title="FlowMind AI ✨", 
-    page_icon="🌟",
+    page_title="FlowMind AI - AI Workflow Automation", 
+    page_icon="🔄",
     layout="wide"
 )
 
-# GEN-Z BLUE AESTHETIC CSS
+# Professional Enterprise CSS - Blue Theme
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
     
-* { font-family: 'Poppins', sans-serif; }
+* { font-family: 'Inter', sans-serif; }
 .main { 
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #00d4ff 50%, #667eea 75%, #764ba2 100%) !important;
-    color: white !important;
-    padding: 0 !important;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    color: #f1f5f9;
 }
 h1 { 
-    background: linear-gradient(45deg, #00d4ff, #667eea) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    font-size: 4.5rem !important; 
-    font-weight: 800 !important;
+    color: #3b82f6 !important; 
+    font-size: 3.5rem !important; 
+    font-weight: 700 !important;
     text-align: center;
-    text-shadow: 0 0 40px rgba(0,212,255,0.6) !important;
 }
 h2 { 
-    background: linear-gradient(45deg, #ff6b6b, #4ecdc4) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    font-size: 2.8rem !important;
-    font-weight: 700 !important;
+    color: #60a5fa !important; 
+    font-size: 2.2rem !important;
+    font-weight: 600 !important;
 }
-.glow-card {
-    background: rgba(255,255,255,0.15) !important;
-    backdrop-filter: blur(25px) !important;
-    border: 2px solid rgba(255,255,255,0.2) !important;
-    border-radius: 25px !important;
-    padding: 2.5rem !important;
-    margin: 1.5rem 0 !important;
-    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
-    box-shadow: 0 25px 50px rgba(0,0,0,0.3) !important;
+h3 { 
+    color: #94a3b8 !important;
 }
-.glow-card:hover {
-    transform: translateY(-15px) scale(1.02) !important;
-    border-color: #00d4ff !important;
-    box-shadow: 0 35px 70px rgba(0,212,255,0.4) !important;
+.professional-card {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 16px;
+    padding: 2rem;
+    margin: 1rem 0;
+    transition: all 0.3s ease;
 }
-.cta-glow {
-    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #00d4ff) !important;
-    border: none !important;
+.professional-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+    transform: translateY(-4px);
+}
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
     color: white !important;
-    padding: 1.2rem 3.5rem !important;
-    font-size: 1.3rem !important;
-    font-weight: 700 !important;
-    border-radius: 50px !important;
-    box-shadow: 0 15px 35px rgba(255,107,107,0.4) !important;
-    height: 70px !important;
-    animation: rainbow-glow 3s ease-in-out infinite alternate !important;
+    border: none !important;
+    padding: 12px 32px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
 }
-@keyframes rainbow-glow {
-    0% { box-shadow: 0 15px 35px rgba(255,107,107,0.6); }
-    33% { box-shadow: 0 15px 35px rgba(78,205,196,0.6); }
-    66% { box-shadow: 0 15px 35px rgba(0,212,255,0.6); }
-    100% { box-shadow: 0 15px 35px rgba(102,126,234,0.6); }
+.btn-secondary {
+    background: transparent !important;
+    color: #60a5fa !important;
+    border: 2px solid #60a5fa !important;
+    padding: 12px 32px !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
 }
-.metric-kid {
-    font-size: 4rem !important; 
-    background: linear-gradient(45deg, #ff6b6b, #00d4ff) !important;
-    -webkit-background-clip: text !important;
-    -webkit-text-fill-color: transparent !important;
-    font-weight: 800 !important;
-    text-shadow: 0 0 30px rgba(0,212,255,0.8) !important;
+.metric-pro {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
-.emoji-burst {
-    font-size: 3rem !important;
-    animation: bounce 2s infinite !important;
-}
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-20px); }
-    60% { transform: translateY(-10px); }
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
 }
 </style>
 """, unsafe_allow_html=True)
 
-# 🎉 Kid-Friendly Hero Section
+# Header - Professional
 st.markdown("""
-<div style='text-align: center; padding: 5rem 2rem 3rem;'>
-    <h1>🌟 FlowMind AI Magic ✨</h1>
-    <p style='font-size: 1.8rem; color: rgba(255,255,255,0.9); max-width: 700px; margin: 2rem auto; line-height: 1.6;'>
-        <strong>Speak your dreams → AI makes it happen! 🎤</strong><br>
-        No coding. Super easy. Works for EVERYONE! 👶✨
+<div style="padding: 4rem 2rem 2rem; text-align: center;">
+    <h1>FlowMind AI</h1>
+    <p style="font-size: 1.4rem; color: #94a3b8; max-width: 600px; margin: 0 auto; line-height: 1.7;">
+        Build intelligent workflow automation with natural language. 
+        No code required. Enterprise ready.
     </p>
-    <div class='emoji-burst'>🚀🤖💫</div>
 </div>
 """, unsafe_allow_html=True)
 
-# Animated Kid-Friendly Metrics
-col1, col2, col3 = st.columns(3)
+# Live Stats
+st.markdown('<div class="stats-grid">', unsafe_allow_html=True)
+col1, col2, col3, col4 = st.columns(4)
 with col1:
     st.markdown("""
-    <div class='glow-card' style='text-align: center;'>
-        <div class='metric-kid'>15K+</div>
-        <p style='font-size: 1.3rem; color: rgba(255,255,255,0.8);'>Happy Kids & Parents 🎉</p>
-        <div style='font-size: 2rem;'>👨‍👩‍👧‍👦</div>
+    <div style="text-align: center; padding: 1.5rem;">
+        <div class="metric-pro">24,847</div>
+        <p style="color: #94a3b8; margin-top: 0.5rem;">Active Workflows</p>
     </div>
     """, unsafe_allow_html=True)
 with col2:
     st.markdown("""
-    <div class='glow-card' style='text-align: center;'>
-        <div class='metric-kid'>3K+</div>
-        <p style='font-size: 1.3rem; color: rgba(255,255,255,0.8);'>Magic Workflows ✨</p>
-        <div style='font-size: 2rem;'>⚡🎪</div>
+    <div style="text-align: center; padding: 1.5rem;">
+        <div class="metric-pro">847+</div>
+        <p style="color: #94a3b8; margin-top: 0.5rem;">Enterprise Clients</p>
     </div>
     """, unsafe_allow_html=True)
 with col3:
     st.markdown("""
-    <div class='glow-card' style='text-align: center;'>
-        <div class='metric-kid'>5M!</div>
-        <p style='font-size: 1.3rem; color: rgba(255,255,255,0.8);'>Minutes of Fun Saved 😄</p>
-        <div style='font-size: 2rem;'>🎮⏰</div>
+    <div style="text-align: center; padding: 1.5rem;">
+        <div class="metric-pro">12M</div>
+        <p style="color: #94a3b8; margin-top: 0.5rem;">Tasks Automated</p>
+    </div>
+    """, unsafe_allow_html=True)
+with col4:
+    st.markdown("""
+    <div style="text-align: center; padding: 1.5rem;">
+        <div class="metric-pro">99.9%</div>
+        <p style="color: #94a3b8; margin-top: 0.5rem;">Uptime SLA</p>
+    </div>
+    """, unsafe_allow_html=True)
+st.markdown('</div>', unsafe_allow_html=True)
+
+# Hero CTA
+col_btn1, col_btn2 = st.columns([1, 1])
+with col_btn1:
+    if st.button("Start Free Trial", key="trial", help="14-day free trial"):
+        st.success("✅ Trial activated - Welcome to FlowMind AI")
+with col_btn2:
+    if st.button("Request Demo", key="demo"):
+        st.info("📅 Demo scheduled - We'll contact you within 24h")
+
+st.markdown("---")
+
+# Features Section
+st.markdown("""
+<div style="padding: 4rem 2rem;">
+    <h2 style="text-align: center; margin-bottom: 4rem;">Enterprise AI Workflow Automation</h2>
+""", unsafe_allow_html=True)
+
+col_features1, col_features2 = st.columns(2)
+with col_features1:
+    st.markdown("""
+    <div class="professional-card">
+        <h3>🔄 Natural Language Builder</h3>
+        <p style="color: #cbd5e1; line-height: 1.7;">
+        "Follow up leads who opened emails but didn't reply" → AI builds complete workflow instantly.
+        </p>
+    </div>
+    <div class="professional-card">
+        <h3>⚡ 300+ Integrations</h3>
+        <p style="color: #cbd5e1;">CRM, Email, WhatsApp, Slack, Google Workspace, databases, custom APIs.</p>
     </div>
     """, unsafe_allow_html=True)
 
-# Super Fun CTA
-st.markdown("""
-<div style='text-align: center; padding: 4rem 2rem;'>
-    <h2>🎠 Say Magic Words → Watch AI Work!</h2>
-    <p style='font-size: 1.5rem; color: rgba(255,255,255,0.9); margin-bottom: 3rem;'>
-        "Send birthday reminders to all friends" → <strong>POOF! ✨ AI does it!</strong>
-    </p>
+with col_features2:
+    st.markdown("""
+    <div class="professional-card">
+        <h3>🤖 AI Decision Engine</h3>
+        <p style="color: #cbd5e1;">
+        Intelligent routing, conditional logic, sentiment analysis, priority scoring - all AI-powered.
+        </p>
+    </div>
+    <div class="professional-card">
+        <h3>🔒 Enterprise Security</h3>
+        <p style="color: #cbd5e1;">SOC2, GDPR, HIPAA ready. Role-based access. Audit logs. Private cloud.</p>
+    </div>
     """, unsafe_allow_html=True)
+st.markdown("</div>", unsafe_allow_html=True)
 
-col_btn1, col_btn2, col_btn3 = st.columns([1, 1, 1])
-with col_btn1:
-    if st.button("🎮 Play Free Now!", key="play", help="Super easy! No cards needed!"):
-        st.balloons()
-        st.markdown("### 🎉 YAY! Welcome to Magic World! ✨")
-with col_btn2:
-    if st.button("👨‍👩‍👧 Show Mom/Dad", key="show"):
-        st.success("✅ Shared with family! 📱")
-with col_btn3:
-    if st.button("🎥 Magic Demo", key="demo"):
-        st.info("✨ Video coming soon!")
+# Pricing - Professional
+st.markdown("""
+<div style="padding: 4rem 2rem; background: rgba(15, 23, 42, 0.5); margin: 4rem 0;">
+    <h2 style="text-align: center; margin-bottom: 3rem;">Simple, Predictable Pricing</h2>
+""", unsafe_allow_html=True)
+
+col_price1, col_price2, col_price3 = st.columns(3)
+with col_price1:
+    st.markdown("""
+    <div class="professional-card" style="text-align: center;">
+        <h3>Starter</h3>
+        <h1 style="color: #3b82f6; font-size: 2.5rem;">$99<span style="font-size: 1.2rem;">/mo</span></h1>
+        <ul style="color: #94a3b8; text-align: left;">
+            <li>100 workflows/month</li>
+            <li>10,000 tasks</li>
+            <li>Basic integrations</li>
+            <li>Email support</li>
+        </ul>
+    </div>
+    """, unsafe_allow_html=True)
+    if st.button("Get Started", key="starter"):
+        st.success("Starter plan activated")
+
+with col_price2:
+    st.markdown("""
+    <div class="professional-card" style="text-align: center; position: relative;">
+        <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); 
+                    background: #3b82f6; color: white; padding: 8px 24px; border-radius: 25px; 
+                    font-size: 0.9rem; font-weight: 600;">MOST POPULAR</div>
+        <h3>Professional</h3>
+        <h1 style="color: #3b82f6; font-size: 2.5rem;">$299<span style="font-size: 1.2rem;">/mo</span></h1>
+        <ul style="color: #94a3b8; text-align: left;">
+            <li>1,000 workflows/month</li>
+            <li>100,000 tasks</li>
+            <li>50+ integrations</li>
+            <li>Priority support</li>
+            <li>Analytics dashboard</li>
+        </ul>
+    </div>
+    """, unsafe_allow_html=True)
+    if st.button("Get Started", key="pro"):
+        st.success("Professional plan activated")
+
+with col_price3:
+    st.markdown("""
+    <div class="professional-card" style="text-align: center;">
+        <h3>Enterprise</h3>
+        <h1 style="color: #3b82f6;">Custom</h1>
+        <ul style="color: #94a3b8; text-align: left;">
+            <li>Unlimited workflows</li>
+            <li>Custom integrations</li>
+            <li>24/7 support</li>
+            <li>Private deployment</li>
+            <li>Dedicated manager</li>
+        </ul>
+    </div>
+    """, unsafe_allow_html=True)
+    if st.button("Contact Us", key="enterprise"):
+        st.info("Enterprise proposal sent to sales team")
 
 st.markdown("</div>", unsafe_allow_html=True)
 
-# Playful Demo Section
+# Use Cases
 st.markdown("""
-<div style='padding: 4rem 2rem;'>
-    <h2 style='text-align: center;'>🎪 Super Easy Examples</h2>
-    <div style='display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;'>
+<div style="padding: 4rem 2rem;">
+    <h2 style="text-align: center;">Trusted by Leading Teams</h2>
 """, unsafe_allow_html=True)
 
-examples = [
-    ("🎂 Birthday Reminders", "AI sends messages to all friends!"),
-    ("📚 Homework Helper", "AI organizes your school tasks!"),
-    ("🎮 Game Score Tracker", "AI remembers all your high scores!"),
-    ("👨‍👩‍👧 Family Chat", "AI sends updates to mom & dad!"),
-    ("🌟 Achievement Tracker", "AI celebrates all your wins!")
+use_cases = [
+    ("🏢 Sales", "Lead nurturing, follow-ups, CRM sync"),
+    ("💼 Marketing", "Email campaigns, social automation"),
+    ("🔧 Operations", "Inventory, procurement, reporting"),
+    ("💻 IT", "User onboarding, ticket routing"),
+    ("🏥 Healthcare", "Patient follow-up, appointment scheduling")
 ]
 
-for i, (emoji, desc) in enumerate(examples):
-    col_num = i % 3
-    if col_num == 0:
-        st.markdown("</div><div style='display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center;'>", unsafe_allow_html=True)
-    
-    st.markdown(f"""
-    <div class='glow-card' style='width: 300px; text-align: center;'>
-        <div style='font-size: 4rem; margin-bottom: 1rem;'>{emoji}</div>
-        <h3>{desc}</h3>
-        <button class='cta-glow' style='width: 100%; margin-top: 1rem;'>Try This! ✨</button>
-    </div>
-    """, unsafe_allow_html=True)
-
-st.markdown("</div></div>", unsafe_allow_html=True)
-
-# Kid-Friendly Pricing
-st.markdown("""
-<div style='padding: 4rem 2rem; background: rgba(0,0,0,0.2);'>
-    <h2 style='text-align: center;'>💎 Choose Your Magic Level</h2>
-""", unsafe_allow_html=True)
-
-col1, col2 = st.columns(2)
-with col1:
-    st.markdown("""
-    <div class='glow-card'>
-        <h3 style='text-align: center;'>🧒 Kid Starter</h3>
-        <h1 style='text-align: center;'>FREE!</h1>
-        <ul style='color: rgba(255,255,255,0.9); text-align: left;'>
-            <li>🎮 10 magic workflows</li>
-            <li>👨‍👩‍👧 Family sharing</li>
-            <li>📱 Mobile fun</li>
-            <li>✨ Basic AI magic</li>
-        </ul>
-        <div style='text-align: center; margin-top: 2rem;'>
-            <button class='cta-glow'>Start FREE! 🎉</button>
+cols = st.columns(5)
+for i, (icon, desc) in enumerate(use_cases):
+    with cols[i]:
+        st.markdown(f"""
+        <div class="professional-card" style="text-align: center; height: 120px;">
+            <div style="font-size: 2rem; margin-bottom: 1rem;">{icon}</div>
+            <p style="color: #94a3b8; font-size: 0.9rem;">{desc}</p>
         </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-with col2:
-    st.markdown("""
-    <div class='glow-card'>
-        <div style='background: linear-gradient(45deg, #ff6b6b, #4ecdc4); color: white; padding: 0.7rem 1.5rem; border-radius: 25px; display: inline-block; font-size: 1rem; margin-bottom: 1rem;'>⭐ SUPER POPULAR</div>
-        <h3 style='text-align: center;'>🎮 Pro Gamer</h3>
-        <h1 style='text-align: center;'>$9.99<span style='font-size: 1.5rem;'>/month</span></h1>
-        <ul style='color: rgba(255,255,255,0.9); text-align: left;'>
-            <li>⚡ Unlimited magic</li>
-            <li>🤖 Super AI power</li>
-            <li>🌐 All your games</li>
-            <li>👑 VIP support</li>
-            <li>🎁 Bonus features</li>
-        </ul>
-        <div style='text-align: center; margin-top: 2rem;'>
-            <button class='cta-glow'>Get Pro Power! 🚀</button>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
+        """, unsafe_allow_html=True)
 
 st.markdown("</div>", unsafe_allow_html=True)
 
-# Fun Footer
+# Footer
 st.markdown("""
-<div style='text-align: center; padding: 4rem 2rem; background: rgba(0,0,0,0.4); border-top: 2px solid rgba(255,255,255,0.2);'>
-    <h2>🎉 Ready for Magic? ✨</h2>
-    <div style='font-size: 3rem; margin: 2rem 0;'>🚀🤖🎮👨‍👩‍👧‍👦✨</div>
-    <div style='margin: 2rem 0;'>
-        <button class='cta-glow'>🎠 Start Playing FREE!</button>
+<div style="padding: 4rem 2rem; text-align: center; background: rgba(15, 23, 42, 0.8); border-top: 1px solid rgba(59, 130, 246, 0.2);">
+    <h2>Ready to automate your workflows?</h2>
+    <div style="margin: 2rem 0;">
+    """, unsafe_allow_html=True)
+
+col_final1, col_final2 = st.columns([1, 1])
+with col_final1:
+    if st.button("Start 14-day Free Trial", key="final_trial"):
+        st.balloons()
+with col_final2:
+    if st.button("Book Demo Call", key="final_demo"):
+        st.success("Demo scheduled!")
+
+st.markdown("""
     </div>
-    <p style='color: rgba(255,255,255,0.7); font-size: 1.1rem;'>
-        Made with ❤️ for kids & families | © 2026 FlowMind AI
+    <p style="color: #64748b; font-size: 0.95rem;">
+        © 2026 FlowMind AI. All rights reserved. | 
+        <a href="#" style="color: #60a5fa;">Privacy</a> | 
+        <a href="#" style="color: #60a5fa;">Security</a> | 
+        <a href="#" style="color: #60a5fa;">Terms</a>
     </p>
 </div>
 """, unsafe_allow_html=True)
